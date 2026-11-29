@@ -1,5 +1,6 @@
 from _typeshed import Incomplete
 from collections.abc import Generator
+from contextlib import _GeneratorContextManager, contextmanager
 from llvmlite.ir import instructions as instructions, types as types, values as values
 
 _CMP_MAP: Incomplete
@@ -70,18 +71,22 @@ class IRBuilder:
         """
     def remove(self, instr) -> None:
         """Remove the given instruction."""
-    def goto_block(self, block) -> Generator[None]:
+    @contextmanager
+    def goto_block(self, block: values.Block) -> Generator[None]:
         """
         A context manager which temporarily positions the builder at the end
         of basic block *bb* (but before any terminator).
         """
+    @contextmanager
     def goto_entry_block(self) -> Generator[None]:
         """
         A context manager which temporarily positions the builder at the
         end of the function's entry block.
         """
-    def _branch_helper(self, bbenter, bbexit) -> Generator[Incomplete]: ...
-    def if_then(self, pred, likely: Incomplete | None = None) -> Generator[Incomplete]:
+    @contextmanager
+    def _branch_helper(self, bbenter: values.Block, bbexit: values.Block) -> Generator[values.Block]: ...
+    @contextmanager
+    def if_then(self, pred, likely: bool | None = None) -> Generator[values.Block]:
         """
         A context manager which sets up a conditional basic block based
         on the given predicate (a i1 value).  If the conditional block
@@ -91,7 +96,8 @@ class IRBuilder:
         predicate is likely to be true or not, and metadata is issued
         for LLVM's optimizers to account for that.
         """
-    def if_else(self, pred, likely: Incomplete | None = None) -> Generator[Incomplete]:
+    @contextmanager
+    def if_else(self, pred, likely: bool | None = None) -> Generator[tuple[_GeneratorContextManager[values.Block], _GeneratorContextManager[values.Block]]]:
         """
         A context manager which sets up two conditional basic blocks based
         on the given predicate (a i1 value).

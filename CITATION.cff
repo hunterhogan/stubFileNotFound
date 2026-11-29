@@ -1,0 +1,12 @@
+authors:
+- given-names: Hunter
+  family-names: Hogan
+  email: HunterHogan@pm.me
+cff-version: 1.2.0
+license: CC-BY-NC-4.0
+message: Cite this software with the metadata in this file.
+repository: https://github.com/hunterhogan/stubFileNotFound.git
+repository-artifact: https://pypi.org/project/stubfilenotfound/0.0.1/
+title: stubFileNotFound
+url: https://github.com/hunterhogan/stubFileNotFound
+version: 0.0.1
