@@ -27,6 +27,7 @@ dependencies = [
   "MonkeyType",
   "autotyping",
   "charset_normalizer",
+  "dulwich>=1.2.21",
   "hunterMakesPy>=0.10.0",
   "libcst",
   "stub-generator",

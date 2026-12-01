@@ -39,11 +39,32 @@ Relevant settings may include
 - `python.analysis.stubPath`
 - `mypy-type-checker.args` "--custom-typeshed-dir=typings"
 
-### Virtual directories ([symlinks](https://ss64.com/nt/mklink.html))
+### Install only the stubs that your project needs
 
-```cmd
-(.venv) C:\apps\Z0Z_tools> MKLINK /D typings \apps\stubFileNotFound\stubs
+`installStubs.py` copies stubs from this repository into your project's `typings` folder.
+
+1. List the stubs in your project's `pyproject.toml`. Each item is the path of a folder in `stubs`.
+
+   ```toml
+   [tool.stubFileNotFound]
+   stubs = ["google/colab", "soundfile"]
+   ```
+
+2. In the folder that has that `pyproject.toml`, run the installer with [uv](https://docs.astral.sh/uv/).
+
+   ```sh
+   uv run https://raw.githubusercontent.com/hunterhogan/stubFileNotFound/main/stubFileNotFound/installStubs.py
+   ```
+
+If `../stubFileNotFound` is a checkout of this repository, the installer copies from it, including changes that are not committed. Otherwise, it clones this repository from GitHub into a temporary folder. With a checkout, you can also run its copy of the installer:
+
+```sh
+uv run ../stubFileNotFound/stubFileNotFound/installStubs.py
 ```
+
+Run the installer again after the stubs or your list change. It also removes the stubs that you no longer list.
+
+The stubs in `typings` are copies, so edit them in `stubs`, not in `typings`. If the installer could lose your work, such as an edit or a new file in a copy, it changes nothing and names the folder. It also leaves links alone. It records what it installed in `typings/stubFileNotFound.json`, and if `typings/.gitignore` is missing, it creates one so Git ignores the folder.
 
 ## Tools I might use to create a stub
 
