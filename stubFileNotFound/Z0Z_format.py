@@ -1,7 +1,7 @@
 # ruff: file-ignore[undocumented-public-module]
 from __future__ import annotations
 
-from hunterMakesPy.kitFilesystem import settings_autoflakeDEFAULT, settings_isortDEFAULT, writePython
+from hunterMakesPy.kitFilesystem import writePython
 from stubFileNotFound.fileDiscovery import discoverStubFiles
 from typing import TYPE_CHECKING
 import subprocess  # ruff: ignore[suspicious-subprocess-import]
@@ -18,17 +18,9 @@ if __name__ == "__main__":
 	pyupgrade吗: bool = True
 	pyupgradeVersion: str = 'py311-plus'
 	ruffFix吗: bool = True
-	autoflake吗: bool = True
-	isort吗: bool = True
+	writePython吗: bool = True
 
 	listPathFilenames: list[Path] = discoverStubFiles(listRelativePaths)
-
-	settings = {}
-	if autoflake吗:
-		settings = {'autoflake': settings_autoflakeDEFAULT.copy()}
-		settings['autoflake']['remove_all_unused_imports'] = False
-	if isort吗:
-		settings['isort'] = settings_isortDEFAULT.copy()  # pyright: ignore[reportArgumentType]  # ty:ignore[invalid-assignment]
 
 	for pathFilename in listPathFilenames:
 		if convertFilesTOutf8:
@@ -38,7 +30,5 @@ if __name__ == "__main__":
 			subprocess.run(['pyupgrade', f'--{pyupgradeVersion}', str(pathFilename)], check=False)
 		if ruffFix吗:
 			subprocess.run(['ruff', 'check', '--fix', str(pathFilename)], check=False)
-		if autoflake吗 or isort吗:
-			pythonSource: str = pathFilename.read_text(encoding='utf-8')
-			pythonSource = pythonSource.rstrip('\n')
-			writePython(pythonSource, pathFilename, settings)
+		if writePython吗:
+			writePython(pathFilename.read_text(encoding='utf-8'), pathFilename, keepImportsUnused=True)
