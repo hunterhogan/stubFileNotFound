@@ -24,28 +24,28 @@ classifiers = [
 ]
 urls = { Donate = "https://www.patreon.com/integrated", Homepage = "https://github.com/hunterhogan/stubFileNotFound", Repository = "https://github.com/hunterhogan/stubFileNotFound.git" }
 dependencies = [
-  "MonkeyType",
-  "autotyping",
-  "charset_normalizer",
+  "MonkeyType>=23.3.0",
+  "autotyping>=23.3.0",
+  "charset_normalizer>=3.3.0",
   "dulwich>=1.2.21",
   "hunterMakesPy>=0.12.0",
-  "libcst",
-  "stub-generator",
+  "libcst>=1.1.0",
+  "stub-generator>=1.2.1",
   "stubdefaulter@git+https://github.com/JelleZijlstra/stubdefaulter.git",
-  "typeshed_client",
+  "typeshed_client>=2.4.0",
 ]
 optional-dependencies = { stubdefaulter = [
-  "afdko",
-  "fontmake[all]",
-  "fonttools[all]",
-  "gftools",
-  "glyphsLib[colr,ufo-normalization]",
-  "numba",
+  "afdko>=4.0.0",
+  "fontmake[all]>=3.7.1",
+  "fonttools[all]>=4.43.0",
+  "gftools>=0.9.34",
+  "glyphsLib[colr,ufo-normalization]>=6.4.1",
+  "numba>=0.60.0",
   "soundfile>=0.14.0",
 ] }
 
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=68.2.2"]
 build-backend = "setuptools.build_meta"
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
