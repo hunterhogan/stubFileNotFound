@@ -35,12 +35,10 @@ dependencies = [
   "typeshed_client>=2.4.0",
 ]
 optional-dependencies = { stubdefaulter = [
-  "afdko>=4.0.0",
   "fonttools[all]>=4.43.0",
   "gftools>=0.9.34",
   "glyphsLib[colr,ufo-normalization]>=6.4.1",
   "numba>=0.60.0",
-  "soundfile>=0.14.0",
 ] }
 
 [build-system]
