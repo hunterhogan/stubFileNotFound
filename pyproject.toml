@@ -36,7 +36,6 @@ dependencies = [
 ]
 optional-dependencies = { stubdefaulter = [
   "afdko>=4.0.0",
-  "fontmake[all]>=3.7.1",
   "fonttools[all]>=4.43.0",
   "gftools>=0.9.34",
   "glyphsLib[colr,ufo-normalization]>=6.4.1",
