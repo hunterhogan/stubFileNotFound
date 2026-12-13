@@ -45,7 +45,7 @@ optional-dependencies = { stubdefaulter = [
 ] }
 
 [build-system]
-requires = ["setuptools>=68.2.2"]
+requires = ["setuptools>=77.0.1"]
 build-backend = "setuptools.build_meta"
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
