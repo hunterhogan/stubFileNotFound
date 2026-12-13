@@ -269,3 +269,8 @@ truthiness-test-of-none-union = "warn"  # Might annoy you: flags `if value:` on 
 
 [tool.updateCitation]
 addPyPIrelease = false
+
+[tool.uv.audit]
+# The stubdefaulter extra pulls in orjson through fontmake and ufoLib2.
+# Resume reporting these advisories as soon as a fix is listed.
+ignore-until-fixed = ["PYSEC-2026-4403", "PYSEC-2026-4404", "PYSEC-2026-4405", "PYSEC-2026-4406"]
