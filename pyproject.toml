@@ -40,9 +40,10 @@ optional-dependencies = { stubdefaulter = [
   "glyphsLib[colr,ufo-normalization]>=6.4.1",
   "numba>=0.60.0",
 ] }
+license-files = ["LICEN[CS]E*"]
 
 [build-system]
-requires = ["setuptools>=77.0.1"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
