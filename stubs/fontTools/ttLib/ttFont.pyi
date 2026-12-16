@@ -134,7 +134,7 @@ class TTFont:
     def __exit__(self, exc_type: type[BaseException] | None, exc_value: BaseException | None, traceback: TracebackType | None) -> None: ...
     def close(self) -> None:
         """If we still have a reader object, close it."""
-    def save(self, file: PathLike, reorderTables: bool | None = True) -> None:
+    def save(self, file: PathLike | BinaryIO, reorderTables: bool | None = True) -> None:
         """Save the font to disk.
 
         Args:
