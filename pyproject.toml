@@ -6,6 +6,7 @@ description = "Crowdsourced (a crowd of 1) stub type-files for third-party Pytho
 readme = "README.md"
 requires-python = ">=3.12"
 license = "CC-BY-NC-4.0"
+license-files = ["LICEN[CS]E*"]
 authors = [{ name = "Hunter Hogan", email = "HunterHogan@pm.me" }]
 keywords = []
 classifiers = [
@@ -40,7 +41,6 @@ optional-dependencies = { stubdefaulter = [
   "glyphsLib[colr,ufo-normalization]>=6.4.1",
   "numba>=0.60.0",
 ] }
-license-files = ["LICEN[CS]E*"]
 
 [build-system]
 requires = ["setuptools>=77.0.3"]
@@ -214,10 +214,10 @@ inline-quotes = "single"
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.ruff.lint.per-file-ignores]
-"**/*_test.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
-"**/conftest*.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
-"**/test_*.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
-"**/tests/**" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
+"**/*_test.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "import-private-name", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
+"**/conftest*.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "import-private-name", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
+"**/test_*.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "import-private-name", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
+"**/tests/**" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "import-private-name", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
 # === OK_EDIT: path-sync hunterhogan ===
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
