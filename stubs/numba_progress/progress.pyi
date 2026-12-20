@@ -8,7 +8,7 @@ from threading import Event, Thread
 from tqdm import tqdm
 from tqdm.notebook import tqdm as tqdm_notebook
 from types import TracebackType
-from typing import Any, Dict, Optional, TextIO, TypeVar, Union
+from typing import Any, Dict, Never, Optional, TextIO, TypeVar, Union
 import numpy as np
 import sys
 
@@ -60,11 +60,12 @@ class ProgressBar:
 
     def __init__(
         self,
-        total: int | None = None,
         file: TextIO | None = None,
         update_interval: float = 0.1,
         notebook: bool | None = None,
         dynamic_ncols: bool = True,
+        *,
+        total: float | None = None,
         **kwargs: Any
     ) -> None: ...
 
@@ -73,11 +74,11 @@ class ProgressBar:
     def close(self) -> None: ...
 
     @property
-    def n(self) -> int: ...
+    def n(self) -> np.uint64: ...
 
-    def set(self, n: int = 0) -> None: ...
+    def set(self, n: int | np.integer[Any] = 0) -> None: ...
 
-    def update(self, n: int = 1) -> None: ...
+    def update(self, n: int | np.integer[Any] = 1) -> None: ...
 
     def _update_tqdm(self) -> None: ...
 
@@ -115,7 +116,7 @@ def get_value(progress_bar: ProgressBarTypeImpl) -> Any: ...
 def unbox_progressbar(typ: Any, obj: Any, c: Any) -> Any:
     """Convert a ProgressBar to its native representation (proxy object)."""
 
-def box_progressbar(typ: Any, val: Any, c: Any) -> None:
+def box_progressbar(typ: Any, val: Any, c: Any) -> Never:
     """Cannot convert back to Python object since it contains internal Python state."""
 
 def _ol_update(self: ProgressBarTypeImpl, n: int = 1) -> Any:
