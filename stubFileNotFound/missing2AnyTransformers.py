@@ -1,4 +1,4 @@
-# ruff:file-ignore[unused-method-argument, undocumented-public-method, too-many-boolean-expressions, too-many-return-statements, too-many-public-methods, docstring-missing-returns, no-self-use]
+# ruff:file-ignore[unused-method-parameter, undocumented-public-method, too-many-boolean-expressions, too-many-return-statements, unused-self]
 """
 'Fix' unknown types with `Any` and generics with the equivalent of `Any`.
 
