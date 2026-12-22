@@ -33,16 +33,16 @@ dependencies = [
   "libcst>=1.1.0",
   "mypy>=2.5.0",
   "stub-generator>=1.2.1",
-  "stubdefaulter@git+https://github.com/JelleZijlstra/stubdefaulter.git",
   "typeshed_client>=2.4.0",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 stubdefaulter = [
   "fonttools[all]>=4.43.0",
   "gftools>=0.9.34",
   "glyphsLib[colr,ufo-normalization]>=6.4.1",
   "numba>=0.60.0",
+  "stubdefaulter@git+https://github.com/JelleZijlstra/stubdefaulter.git",
 ]
 
 [build-system]
