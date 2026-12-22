@@ -1,10 +1,11 @@
+from llvmlite.ir import types as types
 from _typeshed import Incomplete
-from llvmlite.ir import _utils as _utils, types as types
 
 class Context:
-    scope: Incomplete
-    identified_types: Incomplete
-    def __init__(self) -> None: ...
-    def get_identified_type(self, name, packed: bool = False): ...
+	scope: Incomplete
+	identified_types: dict[str, types.IdentifiedStructType]
 
-global_context: Incomplete
+	def __init__(self) -> None: ...
+	def get_identified_type(self, name: str, packed: bool = False) -> types.IdentifiedStructType: ...
+
+global_context: Context

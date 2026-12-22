@@ -1,7 +1,2 @@
-from _typeshed import Incomplete
-
-__version__: Incomplete
-
-def _opaque_pointers_enabled(): ...
-
-opaque_pointers_enabled: Incomplete
+__version__: str
+ir_layer_typed_pointers_enabled: bool

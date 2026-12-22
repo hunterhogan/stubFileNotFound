@@ -96,6 +96,17 @@ The stubs in `typings` are copies, so edit them in `stubs`, not in `typings`. If
    2. ["Quick Fix"](https://microsoft.github.io/pyright/#/type-stubs?id=generating-type-stubs-in-vs-code) in VS Code.
 4. [Pylance](https://marketplace.visualstudio.com/items?itemName=ms-python.python) if `reportMissingTypeStubs` is enabled and the stub is missing: ["Quick Fix"](https://microsoft.github.io/pyright/#/type-stubs?id=generating-type-stubs-in-vs-code)
 
+## Check stubs against the installed package
+
+Install the `stub-checks` extra for mypy's [stubtest](https://mypy.readthedocs.io/en/stable/stubtest.html). Install the runtime version the stubs target. For llvmlite 0.50, run these commands in PowerShell from the project root with the virtual environment activated.
+
+```powershell
+$env:MYPYPATH = 'stubs'
+stubtest llvmlite --ignore-missing-stub
+```
+
+`--ignore-missing-stub` limits the comparison to declarations in the stubs and allows the public stubs to omit internal runtime objects.
+
 ## Tools that can allegedly create a stub
 
 1. [MonkeyType](https://github.com/Instagram/MonkeyType)

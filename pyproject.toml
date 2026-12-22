@@ -31,16 +31,19 @@ dependencies = [
   "dulwich>=1.2.21",
   "hunterMakesPy>=0.12.0",
   "libcst>=1.1.0",
+  "mypy>=2.5.0",
   "stub-generator>=1.2.1",
   "stubdefaulter@git+https://github.com/JelleZijlstra/stubdefaulter.git",
   "typeshed_client>=2.4.0",
 ]
-optional-dependencies = { stubdefaulter = [
+
+[project.optional-dependencies]
+stubdefaulter = [
   "fonttools[all]>=4.43.0",
   "gftools>=0.9.34",
   "glyphsLib[colr,ufo-normalization]>=6.4.1",
   "numba>=0.60.0",
-] }
+]
 
 [build-system]
 requires = ["setuptools>=77.0.3"]
